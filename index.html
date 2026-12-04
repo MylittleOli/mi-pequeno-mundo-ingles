@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mi pequeño mundo en inglés</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #4c5264;
+  background:
+    radial-gradient(circle at 10% 10%, #fff4ca 0, transparent 22%),
+    radial-gradient(circle at 90% 15%, #efdfff 0, transparent 25%),
+    linear-gradient(145deg,#fffaf3,#f8f2ff,#edfaff);
+  min-height: 100vh;
+}
+
+header {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 25px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  font-size: 45px;
+}
+
+h1 {
+  margin: 5px 0;
+  color: #4e4a67;
+  font-size: clamp(30px,5vw,50px);
+}
+
+.subtitle {
+  color: #7a7f91;
+  font-size: 18px;
+}
+
+.parents-btn {
+  border: none;
+  background: white;
+  padding: 13px 18px;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 5px 18px #765d9b20;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px 25px 50px;
+}
+
+.section-title {
+  margin: 25px 0 14px;
+  color: #555168;
+}
+
+.topic {
+  background: linear-gradient(145deg,#dff5de,#eefbe9);
+  border: 3px solid #a8d8a8;
+  border-radius: 30px;
+  padding: 23px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 8px 22px #6f8b7520;
+}
+
+.topic-icon {
+  font-size: 60px;
+}
+
+.topic-name {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.sparkles {
+  margin-left: auto;
+  font-size: 26px;
+}
+
+.activities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 18px;
+}
+
+.activity {
+border: 0;
+  border-radius: 28px;
+  padding: 22px;
+  text-align: left;
+  min-height: 190px;
+  cursor: pointer;
+  color: #4c5264;
+  box-shadow: 0 7px 20px #62627418;
+  transition: .2s;
+}
+
+.activity:hover {
+  transform: translateY(-5px);
+}
+
+.activity .icon {
+  font-size: 54px;
+}
+
+.activity h3 {
+  font-size: 21px;
+  margin: 16px 0 6px;
+}
+
+.story { background:#eee4ff; }
+.video1 { background:#ffe9d8; }
+.video2 { background:#dff1ff; }
+.game { background:#ffe5ef; }
+.external { background:#fff4c9; }
+
+.little-message {
+  text-align: center;
+  margin-top: 35px;
+  color:#8a8294;
+}
+
+.decoration {
+  text-align:center;
+  font-size:30px;
+  margin-top:20px;
+}
+
+/* VIDEO */
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#303044f3;
+  padding:20px;
+  overflow:auto;
+}
+
+.video-box {
+  max-width:950px;
+  margin:3vh auto;
+  color:white;
+}
+
+.video-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.close {
+  border:0;
+  background:white;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  font-size:25px;
+  cursor:pointer;
+}
+
+.player {
+  aspect-ratio:16/9;
+  background:#000;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 15px 50px #0007;
+}
+
+.player iframe {
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* JUEGO */
+
+.quiz {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:linear-gradient(145deg,#fff8de,#f3e8ff,#e6f8ff);
+  padding:20px;
+  overflow:auto;
+}
+.quizbox {
+  max-width:650px;
+  margin:5vh auto;
+  background:white;
+  border-radius:35px;
+  padding:32px;
+  text-align:center;
+  box-shadow:0 10px 35px #62537125;
+}
+
+.foodemoji {
+  font-size:100px;
+  margin:15px;
+}
+
+.word {
+  font-size:35px;
+  font-weight:bold;
+}
+
+.choice {
+  border:0;
+  border-radius:22px;
+  padding:18px 26px;
+  font-size:18px;
+  font-weight:bold;
+  margin:8px;
+  cursor:pointer;
+}
+
+.healthy { background:#ccefd4; }
+.unhealthy { background:#ffd4df; }
+
+.message {
+  min-height:40px;
+  font-size:23px;
+  font-weight:bold;
+  margin:10px;
+}
+
+/* PADRES */
+
+.parents {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#343247cc;
+  padding:20px;
+}
+
+.parentsbox {
+  max-width:450px;
+  margin:12vh auto;
+  background:white;
+  border-radius:30px;
+  padding:30px;
+  text-align:center;
+}
+
+.parentsbox input {
+  font-size:26px;
+  width:150px;
+  padding:12px;
+  text-align:center;
+  border-radius:15px;
+  border:2px solid #ded7e8;
+}
+
+.enter {
+  border:0;
+  background:#d8c5f5;
+  border-radius:17px;
+  padding:14px 25px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+@media(max-width:600px) {
+  header { align-items:flex-start; }
+  .logo { font-size:32px; }
+  .parents-btn { font-size:12px; }
+  .activities { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div>
+  <div class="logo">🌈 ✨ 🦄</div>
+  <h1>Mi pequeño mundo en inglés</h1>
+  <div class="subtitle">¡Aprendemos jugando!</div>
+</div>
+
+<button class="parents-btn" onclick="openParents()">
+🔒 Zona de padres
+</button>
+
+</header>
+
+<main>
+
+<h2 class="section-title">1. Elige un tema</h2>
+
+<div class="topic">
+  <div class="topic-icon">🥦🍎</div>
+
+  <div>
+    <div class="topic-name">Food</div>
+    <div>Healthy & Unhealthy Food</div>
+  </div>
+
+  <div class="sparkles">⭐✨</div>
+</div>
+
+
+<h2 class="section-title">2. ¿Qué te apetece hacer?</h2>
+
+<div class="activities">
+
+<button class="activity story"
+onclick="playVideo('XrCCmrQut7Y','Healthy Food vs Junk Food')">
+
+<div class="icon">📖🐰</div>
+<h3>Healthy Food vs Junk Food</h3>
+<div>Cuento en vídeo</div>
+
+</button>
+
+
+<button class="activity video1"
+onclick="playVideo('DUbGMHBeXhI','Healthy vs Unhealthy Food')">
+
+<div class="icon">🎬🍓</div>
+<h3>Healthy vs Unhealthy Food</h3>
+<div>Historia animada</div>
+
+</button>
+
+
+<button class="activity video2"
+onclick="playVideo('JIsbGx52_dA','Healthy Food For Our Body')">
+
+<div class="icon">🎵🥕</div>
+<h3>Healthy Food For Our Body</h3>
+<div>Aprendemos vocabulario</div>
+
+</button>
+
+
+<button class="activity game" onclick="startGame()">
+
+<div class="icon">🎮⭐</div>
+<h3>Healthy or Unhealthy?</h3>
+<div>¡Vamos a jugar!</div>
+
+</button>
+
+
+<button class="activity external"
+onclick="window.open('https://educaplay.com/learning-resources/19358605-healthy_and_unhealthy_food.html','_blank')">
+
+<div class="icon">🧩🌟</div>
+<h3>Juego Educaplay</h3>
+<div>Otra actividad para practicar</div>
+
+</button>
+
+</div>
+
+<div class="decoration">
+🌟 ☁️ 🌈 ☁️ ⭐ 🦄
+</div>
+
+<div class="little-message">
+Hoy estamos practicando <strong>Healthy & Unhealthy Food</strong> 💜
+</div>
+
+</main>
+
+
+<!-- VIDEO -->
+
+<div id="videoModal" class="modal">
+
+<div class="video-box">
+
+<div class="video-top">
+<h2 id="videoTitle"></h2>
+<button class="close" onclick="closeVideo()">×</button>
+</div>
+
+<div id="player" class="player"></div>
+
+</div>
+</div>
+
+
+<!-- JUEGO -->
+
+<div id="quiz" class="quiz">
+
+<div class="quizbox">
+
+<button class="close" style="float:right" onclick="endGame()">×</button>
+
+<div style="font-size:35px">🌈 ⭐ 🦄</div>
+
+<h2>Healthy or Unhealthy?</h2>
+
+<p>Choose the correct answer!</p>
+
+<div id="foodEmoji" class="foodemoji"></div>
+
+<div id="word" class="word"></div>
+
+<div id="message" class="message"></div>
+<button class="choice healthy" onclick="answer(true)">
+🥦 HEALTHY
+</button>
+
+<button class="choice unhealthy" onclick="answer(false)">
+🍭 UNHEALTHY
+</button>
+
+<div id="score"></div>
+
+</div>
+</div>
+
+
+<!-- PADRES -->
+
+<div id="parents" class="parents">
+
+<div class="parentsbox">
+
+<button class="close" style="float:right" onclick="closeParents()">×</button>
+
+<div style="font-size:45px">🔐</div>
+
+<h2>Zona de padres</h2>
+
+<p>Introduce el PIN</p>
+
+<input id="pin" type="password" inputmode="numeric">
+
+<br>
+
+<button class="enter" onclick="checkPin()">Entrar</button>
+
+<div id="parentMessage"></div>
+
+</div>
+</div>
+
+
+<script>
+
+let currentVideo = "";
+
+function playVideo(id,title) {
+
+ currentVideo=id;
+
+ document.getElementById("videoModal").style.display="block";
+ document.getElementById("videoTitle").textContent=title;
+
+ document.getElementById("player").innerHTML =
+ '<iframe src="https://www.youtube.com/embed/'+id+
+ '?rel=0&playsinline=1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+}
+
+function closeVideo() {
+ document.getElementById("player").innerHTML="";
+ document.getElementById("videoModal").style.display="none";
+}
+
+
+/* JUEGO */
+
+const foods = [
+ ["🍎","APPLE",true],
+ ["🍩","DONUT",false],
+ ["🥕","CARROT",true],
+ ["🍟","FRIES",false],
+ ["🍓","STRAWBERRY",true],
+ ["🥤","SODA",false],
+ ["🥦","BROCCOLI",true],
+ ["🍬","CANDY",false],
+ ["🍌","BANANA",true],
+ ["🍕","PIZZA",false]
+];
+
+let question=0;
+let points=0;
+
+function startGame(){
+ question=0;
+ points=0;
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+}
+
+function showQuestion(){
+
+ if(question>=foods.length){
+
+  document.getElementById("foodEmoji").textContent="🏆🌈";
+  document.getElementById("word").textContent="Great job!";
+  document.getElementById("message").textContent=
+  "⭐ "+points+" / "+foods.length+" ⭐";
+
+  document.getElementById("score").textContent="¡Muy bien!";
+  return;
+ }
+
+ const item=foods[question];
+
+ document.getElementById("foodEmoji").textContent=item[0];
+ document.getElementById("word").textContent=item[1];
+ document.getElementById("message").textContent="";
+ document.getElementById("score").textContent=
+ (question+1)+" / "+foods.length;
+}
+
+function answer(value){
+
+ const correct=value===foods[question][2];
+
+ const msg=document.getElementById("message");
+
+ if(correct){
+   points++;
+   msg.textContent="⭐ Great job! ⭐";
+   msg.style.color="#399257";
+ } else {
+   msg.textContent="Try again! 💜";
+   msg.style.color="#d36280";
+ }
+
+ setTimeout(()=>{
+   question++;
+   showQuestion();
+ },700);
+}
+
+function endGame(){
+ document.getElementById("quiz").style.display="none";
+}
+
+
+/* PADRES */
+
+function openParents(){
+ document.getElementById("parents").style.display="block";
+ document.getElementById("pin").value="";
+ document.getElementById("parentMessage").textContent="";
+}
+
+function closeParents(){
+ document.getElementById("parents").style.display="none";
+}
+
+function checkPin(){
+
+ if(document.getElementById("pin").value==="2806"){
+
+  document.getElementById("parentMessage").innerHTML=
+  "<p style='color:#399257;font-weight:bold'>✅ PIN correcto</p>"+
+  "<p>En la siguiente versión aquí podrás activar temas, añadir vídeos, cuentos y juegos.</p>";
+
+ } else {
+
+  document.getElementById("parentMessage").innerHTML=
+  "<p style='color:#d36280'>PIN incorrecto</p>";
+ }
+}
+
+</script>
+
+</body>
+</html>
